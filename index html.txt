@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<link rel="manifest" href="manifest.json" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Application Gestion Stock Haïti</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; padding: 0; background: #f4f4f9; }
+        header, footer { background: #004d40; color: white; padding: 10px 20px; text-align: center; }
+        main { background: white; padding: 20px; margin-top: 20px; border-radius: 8px; box-shadow: 0 0 8px rgba(0,0,0,0.1); }
+        h1 { color: #00796b; }
+        section { margin-bottom: 20px; }
+        ul { line-height: 1.5; }
+    </style>
+</head>
+<body><script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('./service-worker.js').then(function(registration) {
+        console.log('Service Worker enregistré avec succès:', registration.scope);
+      }).catch(function(error) {
+        console.log('Erreur lors de l\'enregistrement du Service Worker:', error);
+      });
+    });
+  }
+</script>
+
+    <header>
+        <h1>Application Mobile de Gestion de Stock et Ventes (Communauté Haïtienne)</h1>
+    </header>
+    <main>
+        <section>
+            <h2>Objectifs</h2>
+            <ul>
+                <li>Simplifier le suivi des produits en stock.</li>
+                <li>Faciliter l’enregistrement rapide des ventes avec gestion de prix négociés.</li>
+                <li>Alertes automatiques push, e-mail et SMS en cas de stock bas.</li>
+                <li>Support multi-devises (Gourde HTG, autres) et modes de paiement locaux (espèces, mobile money).</li>
+                <li>Interface en français et [translate:créole haïtien] pour accéder à tous.</li>
+            </ul>
+        </section>
+        <section>
+            <h2>Fonctionnalités principales</h2>
+            <ul>
+                <li>Gestion des produits (création, affichage, seuils d’alerte).</li>
+                <li>Enregistrement des ventes avec historique consultable et notes.</li>
+                <li>Notifications configurables pour stock faible, incluant SMS.</li>
+                <li>Rapports simples sur stock, ventes, marges, export CSV/Excel.</li>
+                <li>Gestion des fournisseurs locaux et délais.</li>
+            </ul>
+        </section>
+        <section>
+            <h2>Exigences techniques</h2>
+            <ul>
+                <li>Application multiplateforme iOS et Android (ex: Flutter, React Native).</li>
+                <li>Base de données locale pour usage hors-ligne, synchronisation cloud optionnelle.</li>
+                <li>Design épuré, facile à utiliser sur smartphone.</li>
+                <li>Sécurité des données et authentification simple (code PIN).</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <small>© 2025 Application de Gestion Stock Haïti</small>
+    </footer>
+</body>
+</html>
